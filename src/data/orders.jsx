@@ -1,36 +1,50 @@
-const products = [
+// src/data/Orders.jsx
+
+export const orders = [
   {
-    id: 1,
-    name: "Apple iPhone 15",
-    category: "Electronics",
-    price: 79999,
-    stock: 25,
-    status: "Active",
+    id: "ORD-001",
+    month: "January",
+    revenue: 45231,
+    orderCount: 120,
+    status: "Delivered",
+    customer: "John Doe"
   },
   {
-    id: 2,
-    name: "Samsung Galaxy S24",
-    category: "Electronics",
-    price: 74999,
-    stock: 18,
-    status: "Active",
+    id: "ORD-002",
+    month: "February",
+    revenue: 52100,
+    orderCount: 145,
+    status: "Processing",
+    customer: "Jane Smith"
   },
   {
-    id: 3,
-    name: "Sony Headphones",
-    category: "Accessories",
-    price: 5999,
-    stock: 0,
-    status: "Out of Stock",
+    id: "ORD-003",
+    month: "March",
+    revenue: 48900,
+    orderCount: 132,
+    status: "Delivered",
+    customer: "Arun Kumar"
   },
   {
-    id: 4,
-    name: "Dell Laptop",
-    category: "Computers",
-    price: 65999,
-    stock: 10,
-    status: "Active",
+    id: "ORD-004",
+    month: "April",
+    revenue: 61200,
+    orderCount: 185,
+    status: "Pending",
+    customer: "Sara Wilson"
   },
+  {
+    id: "ORD-005",
+    month: "May",
+    revenue: 55000,
+    orderCount: 160,
+    status: "Delivered",
+    customer: "Mike Ross"
+  }
 ];
 
-export default products;
+// Helper data for charts (summarized)
+export const monthlyRevenueData = orders.map(item => ({
+  month: item.month.substring(0, 3), // e.g., "Jan"
+  revenue: item.revenue
+}));

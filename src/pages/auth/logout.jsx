@@ -1,17 +1,33 @@
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import React, { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-function Logout() {
-  const { logout } = useAuth();
+const Logout = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    logout();
-    navigate("/login");
-  }, [logout, navigate]);
+    // 1. Clear user data (Session/Local Storage)
+    localStorage.removeItem('userToken'); 
+    
+    // 2. Redirect to Home or Login after 1 second
+    const timer = setTimeout(() => {
+      navigate('/');
+    }, 1000);
 
-  return <p>Logging out...</p>;
-}
+    return () => clearTimeout(timer);
+  }, [navigate]);
+
+  return (
+    <div style={{ 
+      height: '100vh', 
+      display: 'flex', 
+      justifyContent: 'center', 
+      alignItems: 'center', 
+      background: '#080808', 
+      color: '#ff9900' 
+    }}>
+      <h2>Logging out safely...</h2>
+    </div>
+  );
+};
 
 export default Logout;

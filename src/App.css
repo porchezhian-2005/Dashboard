@@ -1,132 +1,446 @@
-.dashboard-container {
+/* --- DASHBOARD COLORS & VARIABLES --- */
+:root {
+  --amazon-orange: #ff9900;
+  --bg-dark: #080808;
+  --card-dark: #111111;
+  --border-color: #222222;
+  --text-muted: #888888;
+  --input-bg: #0d0e10;
+}
+/* --- ROOT COLORS (keep consistent) --- */
+
+:root {
+
+  --amazon-orange: #ff9900;
+
+}
+
+
+
+/* --- CONTAINER FIX --- */
+
+.landing-container {
+
   display: flex;
-  min-height: 100vh;
-}
-.sidebar {
-  width: 240px;
-  background-color: #ffffff;
-  padding: 24px;
-  border-right: 1px solid #e5e7eb;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  width: 100%;
+
+  padding-top: 100px; /* Space for fixed header */
+
 }
 
-.sidebar-title {
-  font-size: 18px;
-  margin-bottom: 20px;
+
+
+/* --- HEADER: CLEAN & PREMIUM --- */
+
+.main-header {
+
+  width: 100%;
+
+  height: 80px;
+
+  background-color: #080808;
+
+  border-bottom: 1px solid #1f1f1f;
+
+  position: fixed;
+
+  top: 0;
+
+  z-index: 1000;
+
+
+
+  display: flex;
+
+  align-items: center;
+
 }
 
-.sidebar-list {
+
+
+.header-container {
+
+  width: 90%;
+
+  max-width: 1280px;
+
+  margin: 0 auto;
+
+
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+}
+
+
+
+/* --- LOGO FIX (ICON + TEXT ALIGNMENT) --- */
+
+.header-logo {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+  color: var(--amazon-orange);
+
+}
+
+
+
+.header-logo svg {
+
+  width: 28px;
+
+  height: 28px;
+
+}
+
+
+
+/* --- NAV LINKS --- */
+
+.header-nav-links {
+
+  display: flex;
+
   list-style: none;
+
+  gap: 32px;
+
 }
 
-.sidebar-list li {
-  margin-bottom: 14px;
+
+
+.header-nav-links li {
+
+  cursor: pointer;
+
+  color: #aaa;
+
+  font-weight: 500;
+
+  transition: color 0.2s ease;
+
 }
 
-.sidebar-list a {
-  color: #374151;
-  font-size: 14px;
+
+
+.header-nav-links li:hover {
+
+  color: var(--amazon-orange);
+
 }
 
-.sidebar-list a:hover {
-  color: #4f46e5;
+
+
+/* --- HEADER ACTIONS (LOGIN + GET STARTED) --- */
+
+.header-actions {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
 }
-.dashboard-main {
-  flex: 1;
+
+
+
+/* --- BUTTONS: BALANCED & CONSISTENT --- */
+
+.get-started-btn,
+
+.create-account-btn {
+
+  height: 46px;
+
+  min-width: 150px;
+
+  border-radius: 8px;
+
+  font-weight: 700;
+
+
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+
+}
+
+
+
+/* PRIMARY */
+
+.get-started-btn {
+
+  background: var(--amazon-orange);
+
+  border: none;
+
+  color: #000;
+
+}
+
+
+
+.get-started-btn:hover {
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 10px 20px rgba(255, 153, 0, 0.3);
+
+}
+
+
+
+/* SECONDARY */
+
+.create-account-btn {
+
+  background: transparent;
+
+  border: 1px solid #444;
+
+  color: #fff;
+
+}
+
+
+
+.create-account-btn:hover {
+
+  border-color: var(--amazon-orange);
+
+  color: var(--amazon-orange);
+
+}
+
+
+
+/* --- FOOTER: 4-COLUMN GRID --- */
+
+.main-footer {
+
+  width: 100%;
+
+  background: #0d0e10;
+
+  margin-top: 100px;
+
+  padding: 60px 0 20px;
+
+}
+
+
+
+.footer-container {
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 40px;
+
+}
+
+/* Container for centering the login card */
+
+.auth-page {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  min-height: 100vh;
+
+}
+
+
+
+/* Reusable Card Style matching Dashboard */
+
+.auth-card {
+
+  background: var(--card-dark);
+
+  border: 1px solid var(--border-color);
+
+  padding: 40px;
+
+  border-radius: 12px;
+
+  width: 100%;
+
+  max-width: 400px;
+
+  text-align: center;
+
+}
+
+
+
+/* Professional Input Styling */
+
+.auth-input-group {
+
+  text-align: left;
+
+  margin-bottom: 20px;
+
+}
+
+
+
+.auth-input {
+
+  width: 100%;
+
+  padding: 12px;
+
+  background: var(--input-bg);
+
+  border: 1px solid var(--border-color);
+
+  border-radius: 8px;
+
+  color: white;
+
+  margin-top: 8px;
+
+}
+
+
+
+.auth-input:focus {
+
+  border-color: var(--amazon-orange);
+
+  outline: none;
+
+}
+/* --- DASHBOARD PAGE LAYOUT --- */
+.page-content {
   display: flex;
   flex-direction: column;
-}
-.navbar {
-  height: 64px;
-  background-color: #ffffff;
-  padding: 0 24px;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid #e5e7eb;
+  gap: 25px; /* Ensures vertical spacing between Chart and Table */
+  width: 100%;
+  animation: fadeIn 0.5s ease-in-out;
 }
 
-.navbar-title {
-  font-size: 20px;
-}
-.dashboard-content {
+/* --- ADMIN CARD: REUSABLE CONTAINER --- */
+.admin-card {
+  background: var(--card-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
   padding: 24px;
-}
-.dashboard-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
 
-.card {
-  background-color: #ffffff;
-  padding: 20px;
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
+/* --- PROFESSIONAL TABLE STYLING --- */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
 }
 
-.card h3 {
-  font-size: 14px;
-  color: #6b7280;
-  margin-bottom: 8px;
-}
-
-.card p {
-  font-size: 22px;
-  font-weight: 600;
-}
-.products-table,
-.orders-table {
-  margin-top: 20px;
-  background-color: #ffffff;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.products-table th,
-.products-table td,
-.orders-table th,
-.orders-table td {
-  padding: 12px 16px;
+.admin-table th {
   text-align: left;
-  font-size: 14px;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 16px;
+  color: var(--amazon-orange);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--border-color);
 }
 
-.products-table th,
-.orders-table th {
-  background-color: #f9fafb;
-  font-weight: 600;
+.admin-table td {
+  padding: 16px;
+  color: #eeeeee;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
 }
 
-.products-table tr:hover,
-.orders-table tr:hover {
-  background-color: #f3f4f6;
+.admin-table tr:hover {
+  background: rgba(255, 255, 255, 0.02); /* Highlight row on hover */
 }
-.login-container {
-  max-width: 360px;
-  margin: 120px auto;
-  background-color: #ffffff;
+
+/* --- STATUS TAGS: COLOR LOGIC --- */
+.status-tag {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* --- UTILITIES --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ensure scrollbar looks premium on dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amazon-orange);
+}
+/* Dashboard Grid System */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* Single column for full-width cards */
+  gap: 24px;
+  width: 100%;
+}
+
+/* Card Container for the Chart */
+.admin-card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 12px;
   padding: 24px;
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
-}
-
-.login-container h2 {
-  margin-bottom: 16px;
-}
-
-.login-container input {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-}
-
-.login-container button {
-  width: 100%;
-  padding: 10px;
-  background-color: #4f46e5;
-  color: #ffffff;
-  border-radius: 6px;
+  overflow: hidden; /* Prevents canvas from leaking out */
+  display: flex;
+  flex-direction: column;
 }

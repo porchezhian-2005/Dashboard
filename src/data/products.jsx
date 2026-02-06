@@ -1,36 +1,49 @@
-const orders = [
-  {
-    id: 101,
-    customer: "Ravi Kumar",
-    product: "Apple iPhone 15",
-    amount: 79999,
-    status: "Delivered",
-    date: "2026-02-01",
-  },
-  {
-    id: 102,
-    customer: "Ananya Sharma",
-    product: "Samsung Galaxy S24",
-    amount: 74999,
-    status: "Pending",
-    date: "2026-02-02",
-  },
-  {
-    id: 103,
-    customer: "Arjun Patel",
-    product: "Sony Headphones",
-    amount: 5999,
-    status: "Cancelled",
-    date: "2026-02-03",
-  },
-  {
-    id: 104,
-    customer: "Meera Nair",
-    product: "Dell Laptop",
-    amount: 65999,
-    status: "Shipped",
-    date: "2026-02-04",
-  },
-];
+// src/data/Products.jsx
 
-export default orders;
+export const products = [
+  {
+    id: 1,
+    name: "Ocean Blue Premium Shirt",
+    category: "Apparel",
+    price: 1299,
+    stock: 45,
+    sales: 120,
+    status: "In Stock"
+  },
+  {
+    id: 2,
+    name: "Master E-commerce Cap",
+    category: "Accessories",
+    price: 499,
+    stock: 150,
+    sales: 340,
+    status: "In Stock"
+  },
+  {
+    id: 3,
+    name: "Dashboard Analytics Guide",
+    category: "Books",
+    price: 899,
+    stock: 12,
+    sales: 85,
+    status: "Low Stock"
+  },
+  {
+    id: 4,
+    name: "Minimalist Office Desk",
+    category: "Furniture",
+    price: 15499,
+    stock: 5,
+    sales: 10,
+    status: "In Stock"
+  },
+  {
+    id: 5,
+    name: "Pro Gaming Mouse",
+    category: "Electronics",
+    price: 2499,
+    stock: 0,
+    sales: 215,
+    status: "Out of Stock"
+  }
+];

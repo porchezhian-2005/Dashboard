@@ -1,35 +1,42 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import React from 'react';
+import { ShoppingBag } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import '../../App.css'; 
 
-function Login() {
-  const [username, setUsername] = useState("");
+const Login = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
 
-  const handleSubmit = (e) => {
+  const handleLogin = (e) => {
     e.preventDefault();
-    login(username);
-    navigate("/");
+    // Path logic: Navigate to dashboard after login
+    navigate('/dashboard'); 
   };
 
   return (
-    <div className="login-container">
-      <h2>Login</h2>
+    <div className="auth-page">
+      <div className="auth-card">
+        <ShoppingBag size={40} color="var(--amazon-orange)" style={{ marginBottom: '20px' }} />
+        <h2 style={{ marginBottom: '10px' }}>Admin Login</h2>
+        <p style={{ color: 'var(--text-muted)', marginBottom: '30px' }}>Enter your credentials to access the master dashboard.</p>
+        
+        <form onSubmit={handleLogin}>
+          <div className="auth-input-group">
+            <label>Email Address</label>
+            <input type="email" className="auth-input" placeholder="admin@amazon.com" required />
+          </div>
+          
+          <div className="auth-input-group">
+            <label>Password</label>
+            <input type="password" className="auth-input" placeholder="••••••••" required />
+          </div>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Enter username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          required
-        />
-
-        <button type="submit">Login</button>
-      </form>
+          <button type="submit" className="get-started-btn" style={{ width: '100%', marginTop: '10px' }}>
+            Login to Dashboard
+          </button>
+        </form>
+      </div>
     </div>
   );
-}
+};
 
 export default Login;
